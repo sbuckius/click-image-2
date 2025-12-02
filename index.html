@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fairies & Bushes</title>
+
+  <style>
+    :root {
+      /* relative positions *inside the box* */
+      --shape1-width: 35%;
+      --shape1-left: 10%;
+      --shape1-top: 40%;
+
+      --shape2-width: 26%;
+      --shape2-right: 10%;
+      --shape2-bottom: 60%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eee;
+      font-family: system-ui;
+      height: 100%;
+    }
+
+    /* ---- Centered Box ---- */
+    .image-box {
+      width: 70vw;
+      max-width: 800px;
+      aspect-ratio: 1 / 1; /* perfect square box */
+      position: relative;
+      margin: 5vh auto 2rem auto;  /* centers horizontally and gives top spacing */
+      background: #fff;
+      border-radius: 16px;
+border-width: 4px;
+  border-style: solid;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+    }
+
+    /* ---- Background image inside the box ---- */
+    .image-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("./background.jpg") center/cover no-repeat;
+      z-index: 1;
+    }
+
+    /* ---- Clickable PNG shapes (now INSIDE the box) ---- */
+    .shape-link {
+      position: absolute;
+      z-index: 2;  /* on top of background */
+      display: block;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25));
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+
+    .shape-link:hover img,
+    .shape-link:focus-visible img {
+      transform: translateY(-2px) scale(1.03);
+      filter: drop-shadow(0 14px 28px rgba(0,0,0,0.28));
+    }
+
+    .shape-link img {
+      width: 100%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* shape 1: positioned relative to box */
+    .shape1 {
+      width: var(--shape1-width);
+      left: var(--shape1-left);
+      top: var(--shape1-top);
+    }
+
+    /* shape 2: positioned relative to box */
+    .shape2 {
+      width: var(--shape2-width);
+      right: var(--shape2-right);
+      bottom: var(--shape2-bottom);
+    }
+
+    /* ---- Text under the box ---- */
+    .caption {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #222;
+      max-width: 600px;
+      margin: 0 auto 4rem auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- The centered box that holds everything -->
+  <div class="image-box">
+
+    <!-- Clickable shape #1 -->
+    <a
+      class="shape-link shape1"
+      href="https://prestelpublishing.penguinrandomhouse.de/leseprobe/Lucian-Freud-Herbarium/leseprobe_9783791385334.pdf"
+      target="_self"
+      aria-label="Go to Page One"
+    >
+      <img src="./shape1.png" alt="Decorative shape linking to Page One">
+    </a>
+
+    <!-- Clickable shape #2 -->
+    <a
+      class="shape-link shape2"
+      href="https://news.artnet.com/art-world/fleeting-history-fairy-paintings-art-2361140"
+      target="_self"
+      aria-label="Go to Page Two"
+    >
+      <img src="./shape2.png" alt="Decorative shape linking to Page Two">
+    </a>
+
+  </div>
+
+  <!-- Text under the box -->
+  <div class="caption">
+   Here is where the text goes that relates to the story for this page. Select either the fairy or the bush to go to the next page. 
+  </div>
+
+</body>
+</html>
